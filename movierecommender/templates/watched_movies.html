@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <meta charset="UTF-8">
+        <title>Movie</title>
+    </head>
+    <nav class="navbar navbar-light bg-light">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a href="/list">All movies</a>
+				<a href="/watched" style="color:gray">Watched movies</a>
+				<a href="/unwatched">Unwatched movies</a>
+                <a href="/recommended">Recommended movies</a>
+            </div>
+        </div>
+    </nav>
+    <body>
+    	<div class="container-fluid">
+    		<h3>Watched movies</h3>
+    		<a href="" class="btn btn-success" id="nextLink">Next</a>
+    		<a href="" class="btn btn-danger" id="prevLink">Previous</a>
+			<div class="container-fluid my-4 mx-2">
+				<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 d-flex justify-content-center">
+					{% for movie_obj in movies %}
+						<div class="card p-3 rounded shadow mx-1" style="width: 18rem;">
+							<img class="card-img-top" src="https://image.tmdb.org/t/p/original/{{movie_obj.movie.poster_path}}" alt="Movie thumbnail">
+							<div class="card-body">
+								<h5 class="card-title">{{movie_obj.movie.original_title}}</h5>
+								<p>Your rating: {{movie_obj.rating}} stars</p>
+						  </div>
+						  <form method="POST">
+						  	{% csrf_token %}
+						  	<input type="text" name="movie_id" value="{{movie_obj.movie.id}}" hidden/>
+						  	<button type="submit" class="btn btn-success">Mark as unwatched</button>
+						  </form>
+						</div>
+					{% endfor %}
+				</div>			
+			</div>
+		<div>
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+		<script type="text/javascript">
+			window.onload=()=>{
+				let page_no=(new URLSearchParams(window.location.search)).get("page");
+				if(page_no===null) page_no=1;
+				page_no=parseInt(page_no);
+				document.getElementById("nextLink").setAttribute("href",`http://localhost:8000/watched?page=${page_no+1}`);
+				let prev_page=page_no-1;
+				if(prev_page <=0) prev_page=1;
+				document.getElementById("prevLink").setAttribute("href",`http://localhost:8000/watched?page=${prev_page}`);
+			}
+		</script>
+    </body>
+
+</html>
